@@ -1,0 +1,131 @@
+/* === Tema Pastel Bonito & Centrado === */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+:root{
+  --bg1:#ffe6f0;      /* rosa muy claro */
+  --bg2:#f7ecff;      /* lila muy claro */
+  --card:#ffffffcc;   /* blanco con transparencia */
+  --text:#4a2c4b;     /* morado oscuro suave */
+  --muted:#7b5c7f;
+  --brand:#ff76a0;    /* rosa */
+  --brand-2:#caa0ff;  /* lila */
+  --accent:#ffb6c1;   /* light pink */
+  --ring:#ffd6e6;
+  --radius:18px;
+  --shadow:0 12px 30px rgba(255, 182, 193, .35);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Quicksand', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color:var(--text);
+  background: radial-gradient(1200px 600px at 20% -10%, #ffd6e6 0%, transparent 60%),
+              radial-gradient(1200px 600px at 120% 10%, #e9d9ff 0%, transparent 60%),
+              linear-gradient(135deg, var(--bg1), var(--bg2));
+  display:flex; flex-direction:column; align-items:center;
+}
+
+/* CONTENEDOR GENERAL */
+.wrapper, main{
+  width: min(100%, 960px);
+  padding: 24px;
+  margin: 0 auto;
+}
+
+/* CABECERA / NAV */
+.encabezado, header{
+  position: sticky; top: 0; z-index: 10;
+  width: 100%;
+  display:flex; justify-content:center;
+  background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.5));
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ring);
+}
+.encabezado nav, header nav{
+  width:min(100%, 960px);
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:12px; padding:14px 20px;
+}
+.lista{list-style:none; display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+.elemento a, nav a{
+  display:inline-block; text-decoration:none; color:var(--text); font-weight:700;
+  background: linear-gradient(90deg, #fff, #fff5fa);
+  border:1px solid var(--ring);
+  padding:10px 14px; border-radius:999px; box-shadow:var(--shadow);
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+}
+.elemento a:hover, nav a:hover{
+  transform: translateY(-2px);
+  background: linear-gradient(90deg, #fff, #ffe9f1);
+  box-shadow: 0 14px 34px rgba(255, 118, 160, .28);
+}
+
+/* TARJETAS / SECCIONES */
+section, .card{
+  background: var(--card);
+  border: 1px solid var(--ring);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin: 18px auto;
+  width: 100%;
+  text-align: center;
+}
+h1,h2,h3{line-height:1.2}
+h1{font-size: clamp(26px, 4.5vw, 40px); color: var(reds)}
+
+h2{font-size: clamp(22px, 3vw, 28px); color: var(--brand-2); margin-bottom:8px}
+p{margin-top:8px; color: var(--text)}
+.lead{color:var(--muted)}
+
+/* BOTONES E INPUTS */
+button, .btn, input, select, textarea{
+  font: inherit;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--ring);
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: box-shadow .2s ease, transform .15s ease, border-color .2s ease;
+}
+input::placeholder, textarea::placeholder{color:#9b7aa1}
+button, .btn{
+  cursor:pointer; font-weight:700; color:#fff; border:none;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  box-shadow: 0 12px 28px rgba(202, 160, 255, .35);
+}
+button:hover, .btn:hover{ transform: translateY(-2px) }
+button:active, .btn:active{ transform: translateY(0) scale(.98) }
+input:focus, select:focus, textarea:focus{
+  box-shadow: 0 0 0 4px rgba(255, 182, 193, .35);
+  border-color: var(--accent);
+}
+
+/* RESULTADOS TIPICOS */
+#resultado, #resultadocalculadora, #salida{
+  display:block; margin-top:10px; font-weight:700;
+  color: var(--brand);
+}
+
+/* TABLAS / PRE / CODE */
+pre{
+  text-align:left; overflow:auto;
+  padding:12px; border-radius:14px; background:#fff7fb; border:1px solid var(--ring);
+}
+code{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+
+/* FOOTER */
+footer{
+  width:100%; display:flex; justify-content:center;
+  margin-top: 24px; padding: 12px 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.4));
+  border-top:1px solid var(--ring); color: var(--muted);
+}
+
+/* UTILIDADES */
+.center{display:flex; align-items:center; justify-content:center; text-align:center}
+.grid{display:grid; gap:16px}
+.grid.cols-2{grid-template-columns: repeat(2, minmax(0,1fr))}
+@media (max-width: 860px){ .grid.cols-2{grid-template-columns: 1fr} }
